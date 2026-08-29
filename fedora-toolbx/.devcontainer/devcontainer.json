@@ -1,0 +1,20 @@
+// Fedora dev container template (Path B: rebuild).
+// How this environment is used from VS Code (Path A: attach to the running
+// distrobox box) and rootless-podman notes: see fedora-toolbx/README.md.
+{
+  "name": "fedora-dev",
+  "build": {
+    "dockerfile": "../Containerfiles/base-dev.Containerfile",
+    "context": ".."
+  },
+  "runArgs": ["--userns=keep-id"],
+  "remoteUser": "root",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,Z",
+  "workspaceFolder": "/workspace",
+  "postCreateCommand": "gcc --version && dnf --version",
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    }
+  }
+}
